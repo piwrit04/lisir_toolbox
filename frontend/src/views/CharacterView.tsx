@@ -34,16 +34,18 @@ export function CharacterView() {
 
   return (
     <>
-      <div className="shrink-0 px-4 sm:px-6 lg:px-8 pt-8 pb-4">
-        <PageHeader 
-          title="角色图鉴" 
-          icon={Users} 
-          showProgress={true} 
-          currentProgress={characters.filter(c => c.collected).length} 
-          maxProgress={characters.length} 
+      <div className="shrink-0 px-4 sm:px-6 lg:px-8 pt-8">
+        <PageHeader
+          title="角色图鉴"
+          icon={Users}
+          variant="progress"
+          currentProgress={characters.filter(c => c.collected).length}
+          maxProgress={characters.length}
         />
 
-        <FilterBar 
+        <div className="mt-4" />
+
+        <FilterBar
           filters={filters}
           activeFilter={activeFilter}
           onFilterChange={setActiveFilter}
@@ -53,7 +55,7 @@ export function CharacterView() {
         />
       </div>
 
-      <div className="px-4 sm:px-6 lg:px-8 pb-8">
+      <div className="px-4 sm:px-6 lg:px-8 pb-8 mt-4">
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 sm:gap-6">
           {filteredCharacters.map((char) => {
             const ElementIcon = elementIcons[char.element] || Droplet;

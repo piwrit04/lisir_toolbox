@@ -32,7 +32,7 @@ export function FilterBar({
       <div className="flex flex-col sm:flex-row sm:items-center gap-3 min-w-0 w-full max-w-full flex-1 px-1 sm:px-0 overflow-hidden">
         <div className="flex items-center gap-1.5 text-text-muted font-bold text-sm uppercase tracking-wider shrink-0 pt-1 sm:pt-0 sm:pl-2">
           <Filter className="w-4 h-4 text-primary" />
-          <span className="leading-none -mt-[1px]">{filterLabel}</span>
+          <span className="leading-none -mt-px">{filterLabel}</span>
         </div>
         
         {/* Filter Buttons Scrollable Container */}
@@ -58,7 +58,7 @@ export function FilterBar({
                 ) : (
                   <Icon className={`w-[18px] h-[18px] ${isActive ? 'text-white' : filter.color}`} />
                 )}
-                <span className="leading-none -mt-[1px]">{filter.label}</span>
+                <span className="leading-none -mt-px">{filter.label}</span>
               </button>
             );
           })}

@@ -2,13 +2,100 @@ import React from 'react';
 import { Home, Users, Sword, Map, ArrowRight, Sparkles, Activity, Package, Ghost, Clock, ChevronRight, Zap } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { PageHeader } from '../components/PageHeader';
+import { Carousel, CarouselNarrow } from '../components/Carousel';
+
+// 轮播图数据 - 使用本地 intron 图片
+const bannerSlides = [
+  {
+    id: '1',
+    title: '「水」之神明现已登场',
+    description: '全新水元素角色那维莱特带来前所未有的输出体验',
+    image: 'intron/hydro_1.png',
+    startDate: '2024-03-20',
+    endDate: '2024-04-10',
+    type: 'banner',
+  },
+  {
+    id: '2',
+    title: '「光」之公主即将UP',
+    description: '限定角色荧闪耀登场，探索光元素的力量',
+    image: 'intron/lumino_1.png',
+    startDate: '2024-04-01',
+    endDate: '2024-04-20',
+    type: 'banner',
+  },
+  {
+    id: '3',
+    title: '4.6 版本更新公告',
+    description: '全新区域开放，更多角色与活动等待探索',
+    image: 'intron/anemo_1.png',
+    startDate: '2024-03-15',
+    endDate: '2024-04-15',
+    type: 'update',
+  },
+];
+
+// 窄屏轮播数据 - 使用本地 portrait 图片
+const characterSlides = [
+  {
+    id: 'c1',
+    title: '芙宁娜',
+    description: '水元素 · 法器',
+    image: 'portrait/fina.png',
+    type: 'new_character',
+  },
+  {
+    id: 'c2',
+    title: '枫原万叶',
+    description: '风元素 · 单手剑',
+    image: 'portrait/yuming.png',
+    type: 'new_character',
+  },
+  {
+    id: 'c3',
+    title: '莉莉丝',
+    description: '雷元素 · 法器',
+    image: 'portrait/lisbell.png',
+    type: 'new_character',
+  },
+];
 
 export function HomeView() {
   return (
-    <div className="flex-1 overflow-y-auto hide-scrollbar px-4 sm:px-6 lg:px-8 pt-8 pb-8 w-full max-w-[1600px] mx-auto flex flex-col animate-in fade-in duration-500">
-      <PageHeader title="首页" icon={Home} version="v1.0.0 Beta" />
-      
-      <div className="flex-1 mt-2">
+    <div className="flex-1 overflow-y-auto hide-scrollbar w-full max-w-[1600px] mx-auto flex flex-col animate-in fade-in duration-500">
+      {/* PageHeader 区域 */}
+      <div className="shrink-0 px-4 sm:px-6 lg:px-8 pt-8">
+        <PageHeader title="首页" icon={Home} variant="version" version="v1.0.0 Beta" />
+      </div>
+
+      {/* 页面主体内容 */}
+      <div className="flex-1 px-4 sm:px-6 lg:px-8 pb-8 mt-4">
+        {/* Carousel Section - 并排显示两个轮播图（位于最上方） */}
+        <div className="grid grid-cols-1 xl:grid-cols-4 gap-4 mb-6">
+          <div className="xl:col-span-2">
+            <Carousel slides={bannerSlides} />
+          </div>
+          <div className="h-full">
+            <CarouselNarrow slides={characterSlides} className="h-full" />
+          </div>
+          <div className="flex flex-col gap-2 h-full pt-4">
+            {/* 标题在外面 */}
+            <div className="flex items-center gap-2 pl-1">
+              <Sparkles className="w-5 h-5 text-primary" />
+              <h3 className="text-lg font-bold text-text-main">今日推荐</h3>
+            </div>
+            {/* 信息卡片 */}
+            <div className="flex-1 bg-white rounded-2xl p-5 border border-slate-200/60 shadow-sm hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 cursor-pointer">
+              <p className="text-sm text-text-muted leading-relaxed">
+                查看全新角色图鉴，了解每个角色的背景故事和技能详情。
+              </p>
+              <button className="mt-4 w-full py-2 text-sm font-bold text-primary bg-primary/5 hover:bg-primary/10 rounded-xl transition-colors">
+                立即查看
+              </button>
+            </div>
+          </div>
+        </div>
+
         {/* Welcome Banner */}
         <div className="bg-linear-to-br from-primary to-rose-400 rounded-3xl p-6 sm:p-8 text-white mb-8 relative overflow-hidden shadow-lg shadow-primary/20">
           <div className="relative z-10">
@@ -16,7 +103,7 @@ export function HomeView() {
             <p className="text-white/90 max-w-lg leading-relaxed text-sm sm:text-base">
               这里是您的专属游戏冒险助手。管理角色图鉴、查询武器属性、探索大地图，一切尽在掌握。
             </p>
-            <Link 
+            <Link
               to="/characters"
               className="mt-6 px-6 py-2.5 bg-white text-primary font-bold rounded-xl shadow-sm hover:shadow-md hover:scale-105 transition-all active:scale-95 flex items-center gap-2"
             >

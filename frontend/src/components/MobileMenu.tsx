@@ -38,7 +38,7 @@ export function MobileMenu({ isMobileMenuOpen, setIsMobileMenuOpen, activeNav }:
                     }`}
                   >
                     <Icon className={`w-6 h-6 ${isActive ? 'text-primary' : 'text-text-light'}`} />
-                    <span className="leading-none -mt-[1px]">{item.label}</span>
+                    <span className="leading-none -mt-px">{item.label}</span>
                   </Link>
                 );
               })}
@@ -51,7 +51,7 @@ export function MobileMenu({ isMobileMenuOpen, setIsMobileMenuOpen, activeNav }:
           <div className="w-10 h-10 rounded-full bg-slate-200 flex items-center justify-center">
             <User className="w-6 h-6 text-slate-500" />
           </div>
-          <span className="font-medium text-lg leading-none -mt-[1px]">登录 / 注册</span>
+          <span className="font-medium text-lg leading-none -mt-px">登录 / 注册</span>
         </button>
       </div>
     </div>

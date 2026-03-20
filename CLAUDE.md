@@ -53,6 +53,12 @@ frontend/src/
 ├── index.css        # Tailwind 4 主题变量和自定义样式
 ├── store.ts         # Zustand store，定义 characters 状态
 ├── constants.ts     # 角色数据、筛选条件、导航配置
+├── config/          # 配置文件
+│   └── imageConfig.ts  # 图片资源路径配置
+├── assets/images/   # 本地图片资源
+│   ├── card/        # 角色卡面图片
+│   ├── portrait/    # 角色立绘图片
+│   └── skin/        # 皮肤立绘图片
 ├── components/     # 通用 UI 组件
 │   ├── Sidebar.tsx
 │   ├── TopHeader.tsx
@@ -64,6 +70,15 @@ frontend/src/
     ├── HomeView.tsx
     └── CharacterView.tsx
 ```
+
+### 图片资源架构
+- **相对路径存储**：`constants.ts` 中 `image` 字段存储相对于图片基础目录的路径
+- **运行时拼接**：`config/imageConfig.ts` 提供 `getImageUrl()` 动态拼接完整路径
+- **Electron 适配**：通过 `setImageBasePath()` 可设置用户自定义的图片目录
+- **目录规范**：
+  - `card/` - 角色卡面（抽卡展示用）
+  - `portrait/` - 角色全身立绘
+  - `skin/` - 皮肤专属立绘
 
 ### 路由结构
 - `/` 或 `/home` → HomeView（首页）
@@ -96,3 +111,43 @@ frontend/src/
 
 - HMR（热模块替换）通过 `DISABLE_HMR` 环境变量控制，AI Studio 中禁用以避免编辑时闪烁
 - `.env.example` 中说明了 AI Studio 的自动注入机制
+
+## UI 设计规范
+
+### 页面结构
+每个页面由以下部分组成（从上到下）：
+1. **PageHeader** - 页面标题区域（包含图标、标题、版本/进度信息）
+2. **分割线** - 灰色实线（`bg-slate-300`），1px 高度
+3. **内容区域** - 页面主要内容
+
+### PageHeader 组件
+- 布局：桌面端横向排列（图标+标题 | 右侧信息），移动端纵向堆叠
+- 图标与标题：使用 `flex items-center gap-2.5 pt-1` 水平居中对齐
+- 标题样式：`text-3xl font-black text-text-main tracking-tight`
+- 分割线：位于 PageHeader 底部，使用 `mt-6` 与标题区域分开
+- 右侧信息：进度条或版本号，与标题区域同行
+
+### 页面内边距规范
+- 外层容器：`px-4 sm:px-6 lg:px-8`
+- 页面顶部内边距：`pt-8`
+- PageHeader 底部内边距：`pb-4`
+- 分割线与下方内容间距：
+  - 筛选器 FilterBar：`mt-4`
+  - 内容区域（HomeView/CharacterView）：`mt-2`
+
+### 组件嵌套结构
+```
+页面容器 (View)
+├── <div className="shrink-0 px-4 sm:px-6 lg:px-8 pt-8 pb-4">
+│   └── PageHeader (包含分割线)
+├── <div className="shrink-0 px-4 sm:px-6 lg:px-8">
+│   └── FilterBar (可选，带 mt-4)
+└── <div className="px-4 sm:px-6 lg:px-8 pb-8 mt-4">
+    └── 内容网格
+```
+
+### 间距系统
+- `mt-4` (16px) - 紧凑间距，用于相邻组件间
+- `mt-6` (24px) - 标准间距，用于 PageHeader 与下方组件
+- `gap-4` / `gap-6` - 网格卡片间距
+- `p-5` / `p-6` - 卡片内边距

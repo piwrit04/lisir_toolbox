@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git config:*)",
+      "Bash(findstr \"LISTENING\")",
+      "Bash(findstr \"300\")",
+      "Bash(taskkill //F //PID 7028)",
+      "Bash(taskkill //F //PID 27288)",
+      "Bash(taskkill //F //PID 26548)",
+      "Bash(taskkill //F //PID 24732)",
+      "Bash(taskkill //F //PID 28928)",
+      "Bash(taskkill //F //PID 19472)",
+      "Bash(taskkill //F //PID 19432)",
+      "Bash(npm ls:*)",
+      "Bash(node -e \"const lucide = require\\(''lucide-react''\\); console.log\\(''Collapse:'', ''Collapse'' in lucide\\); console.log\\(''ChevronDown:'', ''ChevronDown'' in lucide\\); console.log\\(''ChevronUp:'', ''ChevronUp'' in lucide\\);\")",
+      "Bash(node -e \"const fs=require\\(''fs''\\); const c=fs.readFileSync\\(''e:/project/lisir_toolbox/frontend/src/data/index.ts'',''utf8''\\); console.log\\(c.substring\\(0,200\\)\\);\")",
+      "Bash(node -e \"const fs=require\\(''fs''\\); const c=fs.readFileSync\\(''e:/project/lisir_toolbox/frontend/src/constants.ts'',''utf8''\\); console.log\\(c.substring\\(0,300\\)\\);\")",
+      "Bash(node -e \"const fs=require\\(''fs''\\); const c=fs.readFileSync\\(''src/data/index.ts'',''utf8''\\); console.log\\(c.substring\\(0,200\\)\\);\")",
+      "Bash(node -e \"const fs=require\\(''fs''\\); const c=fs.readFileSync\\(''e:/project/lisir_toolbox/frontend/src/views/CharacterDetailView.tsx'',''utf8''\\); const match=c.match\\(/elementNames[:\\\\s\\\\S]*?};/\\); console.log\\(match?match[0]:''not found''\\);\")",
+      "Bash(node -e \"const fs=require\\(''fs''\\); const c=fs.readFileSync\\(''e:/project/lisir_toolbox/frontend/src/views/CharacterDetailView.tsx'',''utf8''\\); console.log\\(c.includes\\(''水''\\) && c.includes\\(''风''\\) ? ''Chinese OK'' : ''Still broken''\\);\")",
+      "Bash(node -e \":*)",
+      "Bash(node fix-carousel.js)",
+      "Bash(node e:/project/lisir_toolbox/frontend/fix-carousel.cjs)",
+      "Bash(node fix-carousel2.cjs)",
+      "Bash(iconv -f UTF-8 -t UTF-8 \"e:/project/lisir_toolbox/frontend/src/views/CharacterDetailView.tsx\")",
+      "Bash(for f:*)",
+      "Bash(do echo:*)",
+      "Read(//e/project/lisir_toolbox/**)",
+      "Bash(done)"
+    ]
+  }
+}
