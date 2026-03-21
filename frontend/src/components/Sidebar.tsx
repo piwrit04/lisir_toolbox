@@ -56,7 +56,7 @@ export function Sidebar({ activeNav, isSidebarCollapsed, setIsSidebarCollapsed }
                   title={isSidebarCollapsed ? item.label : undefined}
                 >
                   <Icon className={`w-5 h-5 shrink-0 ${isActive ? 'text-white' : 'text-slate-400 group-hover:text-slate-600'}`} />
-                  {!isSidebarCollapsed && <span className="whitespace-nowrap leading-none -mt-[1px]">{item.label}</span>}
+                  {!isSidebarCollapsed && <span className="whitespace-nowrap leading-none -mt-px">{item.label}</span>}
                 </Link>
               );
             })}
@@ -72,7 +72,7 @@ export function Sidebar({ activeNav, isSidebarCollapsed, setIsSidebarCollapsed }
           <div className={`shrink-0 rounded-full bg-slate-200 flex items-center justify-center overflow-hidden ${isSidebarCollapsed ? 'w-10 h-10' : 'w-8 h-8'}`}>
             <User className="w-5 h-5 text-slate-500" />
           </div>
-          {!isSidebarCollapsed && <span className="font-medium text-sm whitespace-nowrap leading-none -mt-[1px]">登录 / 注册</span>}
+          {!isSidebarCollapsed && <span className="font-medium text-sm whitespace-nowrap leading-none -mt-px">登录 / 注册</span>}
         </button>
       </div>
     </aside>

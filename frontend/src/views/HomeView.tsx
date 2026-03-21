@@ -1,8 +1,9 @@
-import React from 'react';
-import { Home, Users, Sword, Map, ArrowRight, Sparkles, Activity, Package, Ghost, Clock, ChevronRight, Zap, Rocket } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Home, Users, Sword, Map, ArrowRight, Sparkles, Activity, Package, Ghost, Clock, ChevronRight, Zap, Rocket, Timer, RefreshCw } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { PageHeader } from '../components/PageHeader';
 import { Carousel, CarouselNarrow } from '../components/Carousel';
+import { QuickCard } from '../components/QuickCard';
 
 // 轮播图数据 - 使用本地 intron 图片
 const bannerSlides = [
@@ -85,50 +86,71 @@ export function HomeView() {
             <CarouselNarrow slides={characterSlides} className="h-full" />
           </div>
           <div className="flex flex-col gap-2 h-full">
-            {/* 版本信息卡片 */}
             <div className="flex items-center gap-2 pl-1">
               <Sparkles className="w-5 h-5 text-primary" />
               <h3 className="text-lg font-bold text-text-main">版本信息</h3>
             </div>
-            <div className="bg-white rounded-2xl p-5 border border-slate-200/60 shadow-sm hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 cursor-pointer flex flex-col justify-center">
+            <div className="bg-white rounded-2xl p-5 border border-slate-200/60 shadow-sm hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 cursor-pointer flex flex-col justify-center flex-1">
               <p className="text-xs text-text-muted mb-1">当前版本</p>
               <p className="text-xl font-bold text-primary">v1.2 下半</p>
               <div className="my-3 border-t border-slate-100" />
               <p className="text-xs text-text-muted mb-1">版本更新时间</p>
               <p className="text-xl font-bold text-primary">倒计时 15 天 <span className="text-sm text-text-muted font-normal">(2026-04-05)</span></p>
             </div>
-            {/* 新版本预告卡片 */}
             <div className="flex items-center gap-2 pl-1 mt-2">
               <Rocket className="w-5 h-5 text-primary" />
               <h3 className="text-lg font-bold text-text-main">新版本预告</h3>
             </div>
-            <div className="bg-linear-to-br from-primary/5 to-rose-50 rounded-2xl p-5 border border-primary/20 shadow-sm hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 cursor-pointer flex flex-col justify-center">
-              <p className="text-base font-bold text-text-main mb-1">v1.3「星海奇航」</p>
-              <p className="text-sm text-text-muted leading-relaxed">全新海域地图开放，新角色「星萤」即将登场</p>
+            <div className="bg-white rounded-2xl p-5 border border-slate-200/60 shadow-sm hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 cursor-pointer flex flex-col justify-center flex-1">
+              <p className="text-xs text-text-muted mb-1">下个版本</p>
+              <p className="text-xl font-bold text-primary">v1.3「星海奇航」</p>
+              <div className="my-3 border-t border-slate-100" />
+              <p className="text-xs text-text-muted mb-1">前瞻直播时间</p>
+              <p className="text-xl font-bold text-primary">倒计时 7 天 <span className="text-sm text-text-muted font-normal">(2026-03-28)</span></p>
             </div>
           </div>
         </div>
 
-        {/* Welcome Banner */}
-        <div className="bg-linear-to-br from-primary to-rose-400 rounded-3xl p-6 sm:p-8 text-white mb-8 relative overflow-hidden shadow-lg shadow-primary/20">
-          <div className="relative z-10">
-            <h2 className="text-2xl sm:text-3xl font-black mb-3">欢迎来到 狸Sir工具箱</h2>
-            <p className="text-white/90 max-w-lg leading-relaxed text-sm sm:text-base">
-              这里是您的专属游戏冒险助手。管理角色图鉴、查询武器属性、探索大地图，一切尽在掌握。
-            </p>
-            <Link
-              to="/characters"
-              className="mt-6 px-6 py-2.5 bg-white text-primary font-bold rounded-xl shadow-sm hover:shadow-md hover:scale-105 transition-all active:scale-95 flex items-center gap-2"
-            >
-              开始探索 <ArrowRight className="w-4 h-4" />
-            </Link>
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
+          <div>
+            <div className="flex items-center gap-2 mb-2">
+              <Timer className="w-5 h-5 text-primary" />
+              <h3 className="text-lg font-bold text-text-main">副本刷新倒计时</h3>
+            </div>
+            <div className="bg-white rounded-2xl p-5 border border-slate-200/60 shadow-sm">
+              <DungeonCountdownList />
+            </div>
           </div>
-          <Sparkles className="absolute right-4 top-4 w-32 h-32 text-white/10 rotate-12" />
-          <div className="absolute -right-10 -bottom-10 w-48 h-48 bg-white/10 rounded-full blur-2xl" />
+          <div>
+            <div className="flex items-center gap-2 mb-2">
+              <Ghost className="w-5 h-5 text-primary" />
+              <h3 className="text-lg font-bold text-text-main">魔灵刷新倒计时</h3>
+            </div>
+            <div className="bg-white rounded-2xl p-5 border border-slate-200/60 shadow-sm">
+              <MagicSpiritRefresh />
+            </div>
+          </div>
+          <div>
+            <div className="flex items-center gap-2 mb-2">
+              <RefreshCw className="w-5 h-5 text-primary" />
+              <h3 className="text-lg font-bold text-text-main">商店刷新倒计时</h3>
+            </div>
+            <div className="bg-white rounded-2xl p-5 border border-slate-200/60 shadow-sm">
+              <ShopRefresh />
+            </div>
+          </div>
+          <div>
+            <div className="flex items-center gap-2 mb-2">
+              <Sparkles className="w-5 h-5 text-primary" />
+              <h3 className="text-lg font-bold text-text-main">皮肤下架倒计时</h3>
+            </div>
+            <div className="bg-white rounded-2xl p-5 border border-slate-200/60 shadow-sm">
+              <SkinRefresh />
+            </div>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Left Column: Quick Access */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-6">
           <div className="lg:col-span-2">
             <h3 className="text-lg font-bold text-text-main mb-4 flex items-center gap-2">
               <Activity className="w-5 h-5 text-primary" />
@@ -173,9 +195,7 @@ export function HomeView() {
             </div>
           </div>
 
-          {/* Right Column: Recent Updates & Stats */}
           <div className="space-y-8">
-            {/* Overview Stats */}
             <div>
               <h3 className="text-lg font-bold text-text-main mb-4 flex items-center gap-2">
                 <Zap className="w-5 h-5 text-primary" />
@@ -208,7 +228,6 @@ export function HomeView() {
               </div>
             </div>
 
-            {/* Recent Updates */}
             <div>
               <h3 className="text-lg font-bold text-text-main mb-4 flex items-center gap-2">
                 <Clock className="w-5 h-5 text-primary" />
@@ -228,26 +247,317 @@ export function HomeView() {
             </div>
           </div>
         </div>
+
+        <div className="bg-linear-to-br from-primary to-rose-400 rounded-2xl p-4 sm:p-5 text-white relative overflow-hidden shadow-lg shadow-primary/20 flex items-center justify-between gap-4">
+          <div className="relative z-10">
+            <h2 className="text-xl sm:text-2xl font-black">欢迎回来，狩月人</h2>
+            <p className="text-white/80 text-sm mt-1">
+              管理角色图鉴、查询武器属性、探索大地图
+            </p>
+          </div>
+          <Link
+            to="/characters"
+            className="relative z-10 shrink-0 px-5 py-2.5 bg-white text-primary font-bold rounded-xl shadow-sm hover:shadow-md hover:scale-105 transition-all active:scale-95 flex items-center gap-2"
+          >
+            开始探索 <ArrowRight className="w-4 h-4" />
+          </Link>
+          <Sparkles className="absolute right-4 top-4 w-24 h-24 text-white/10 rotate-12" />
+        </div>
       </div>
     </div>
   );
 }
 
-function QuickCard({ title, desc, icon: Icon, color, to }: any) {
+function DungeonCountdownList() {
+  const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+
+  useEffect(() => {
+    const getNextMonday = () => {
+      const now = new Date();
+      const dayOfWeek = now.getDay();
+      const daysUntilMonday = dayOfWeek === 0 ? 1 : 8 - dayOfWeek;
+      const nextMonday = new Date(now);
+      nextMonday.setDate(now.getDate() + daysUntilMonday);
+      nextMonday.setHours(4, 0, 0, 0);
+      return nextMonday;
+    };
+
+    const calculateTimeLeft = () => {
+      const now = new Date();
+      const target = getNextMonday();
+      const diff = target.getTime() - now.getTime();
+
+      if (diff > 0) {
+        setTimeLeft({
+          days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+          hours: Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
+          minutes: Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)),
+          seconds: Math.floor((diff % (1000 * 60)) / 1000),
+        });
+      }
+    };
+
+    calculateTimeLeft();
+    const timer = setInterval(calculateTimeLeft, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const getNextMondayDate = () => {
+    const now = new Date();
+    const dayOfWeek = now.getDay();
+    const daysUntilMonday = dayOfWeek === 0 ? 1 : 8 - dayOfWeek;
+    const nextMonday = new Date(now);
+    nextMonday.setDate(now.getDate() + daysUntilMonday);
+    return `${nextMonday.getMonth() + 1}月${nextMonday.getDate()}日`;
+  };
+
+  const dungeons = [
+    { name: '竞逐' },
+    { name: '迷津' },
+    { name: '周本' },
+  ];
+
   return (
-    <Link 
-      to={to}
-      className="flex flex-col text-left p-5 rounded-2xl bg-white border border-slate-200/60 hover:border-primary/30 hover:shadow-md hover:shadow-primary/5 transition-all group"
-    >
-      <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 transition-transform group-hover:scale-110 ${color}`}>
-        <Icon className="w-6 h-6" />
+    <div className="flex flex-col gap-4">
+      {dungeons.map((dungeon) => (
+        <div key={dungeon.name} className="flex items-center justify-between">
+          <span className="font-bold text-text-main leading-none">{dungeon.name}</span>
+          <div className="flex items-center gap-1 text-sm">
+            <span className="bg-slate-100 px-2 py-1 rounded-lg font-bold text-text-main min-w-[32px] text-center">
+              {timeLeft.days}天
+            </span>
+            <span className="bg-slate-100 px-2 py-1 rounded-lg font-bold text-text-main min-w-[32px] text-center">
+              {String(timeLeft.hours).padStart(2, '0')}
+            </span>
+            <span className="text-text-muted">:</span>
+            <span className="bg-slate-100 px-2 py-1 rounded-lg font-bold text-text-main min-w-[32px] text-center">
+              {String(timeLeft.minutes).padStart(2, '0')}
+            </span>
+            <span className="text-text-muted">:</span>
+            <span className="bg-primary/10 px-2 py-1 rounded-lg font-bold text-primary min-w-[32px] text-center">
+              {String(timeLeft.seconds).padStart(2, '0')}
+            </span>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function MagicSpiritRefresh() {
+  const [currentRefresh, setCurrentRefresh] = useState<Date | null>(null);
+  const [nextRefresh, setNextRefresh] = useState<Date | null>(null);
+  const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+
+  useEffect(() => {
+    const baseDate = new Date(2026, 2, 21, 4, 0, 0, 0);
+    const msPerCycle = 3 * 24 * 60 * 60 * 1000;
+
+    const getRefreshTimes = (now: Date) => {
+      const diffMs = now.getTime() - baseDate.getTime();
+      const cycleCount = Math.floor(diffMs / msPerCycle);
+      
+      const current = new Date(baseDate.getTime() + cycleCount * msPerCycle);
+      const next = new Date(current.getTime() + msPerCycle);
+      
+      return { current, next };
+    };
+
+    const updateCountdown = () => {
+      const now = new Date();
+      const { current, next } = getRefreshTimes(now);
+      
+      setCurrentRefresh(current);
+      setNextRefresh(next);
+      
+      const diff = next.getTime() - now.getTime();
+
+      if (diff > 0) {
+        setTimeLeft({
+          days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+          hours: Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
+          minutes: Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)),
+          seconds: Math.floor((diff % (1000 * 60)) / 1000),
+        });
+      }
+    };
+
+    updateCountdown();
+    const timer = setInterval(updateCountdown, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const formatDate = (date: Date | null) => {
+    if (!date) return '';
+    return `${date.getMonth() + 1}月${date.getDate()}日 ${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
+  };
+
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="flex items-center justify-between">
+        <span className="font-bold text-text-main">当前刷新周期</span>
+        <span className="bg-slate-100 px-3 py-1 rounded-lg font-bold text-text-main text-sm">
+          {formatDate(currentRefresh)}
+        </span>
       </div>
-      <h4 className="text-text-main font-bold text-lg mb-1 group-hover:text-primary transition-colors">{title}</h4>
-      <p className="text-text-muted text-sm leading-relaxed">{desc}</p>
-      <div className="mt-4 flex items-center text-sm font-bold text-primary opacity-0 group-hover:opacity-100 transition-all -translate-x-2 group-hover:translate-x-0 duration-300">
-        立即前往 <ArrowRight className="w-4 h-4 ml-1" />
+      <div className="flex items-center justify-between">
+        <span className="font-bold text-text-main">预计刷新时间</span>
+        <span className="bg-primary/10 px-3 py-1 rounded-lg font-bold text-primary text-sm">
+          {formatDate(nextRefresh)}
+        </span>
       </div>
-    </Link>
+      <div className="flex items-center justify-between">
+        <span className="font-bold text-text-main">刷新倒计时</span>
+        <div className="flex items-center gap-1 text-sm">
+          <span className="bg-slate-100 px-2 py-1 rounded-lg font-bold text-text-main min-w-[32px] text-center">
+            {timeLeft.days}天
+          </span>
+          <span className="bg-slate-100 px-2 py-1 rounded-lg font-bold text-text-main min-w-[32px] text-center">
+            {String(timeLeft.hours).padStart(2, '0')}
+          </span>
+          <span className="text-text-muted">:</span>
+          <span className="bg-slate-100 px-2 py-1 rounded-lg font-bold text-text-main min-w-[32px] text-center">
+            {String(timeLeft.minutes).padStart(2, '0')}
+          </span>
+          <span className="text-text-muted">:</span>
+          <span className="bg-primary/10 px-2 py-1 rounded-lg font-bold text-primary min-w-[32px] text-center">
+            {String(timeLeft.seconds).padStart(2, '0')}
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ShopRefresh() {
+  const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+
+  const shops = [
+    { name: '竞逐商店' },
+    { name: '迷津商店' },
+    { name: '钓鱼商店' },
+  ];
+
+  useEffect(() => {
+    const baseDate = new Date(2026, 2, 16, 4, 0, 0, 0);
+    const msPerCycle = 28 * 24 * 60 * 60 * 1000;
+
+    const updateCountdown = () => {
+      const now = new Date();
+      const diffMs = now.getTime() - baseDate.getTime();
+      const cycleCount = Math.floor(diffMs / msPerCycle);
+      
+      const nextRefresh = new Date(baseDate.getTime() + (cycleCount + 1) * msPerCycle);
+      const diff = nextRefresh.getTime() - now.getTime();
+
+      if (diff > 0) {
+        setTimeLeft({
+          days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+          hours: Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
+          minutes: Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)),
+          seconds: Math.floor((diff % (1000 * 60)) / 1000),
+        });
+      }
+    };
+
+    updateCountdown();
+    const timer = setInterval(updateCountdown, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  return (
+    <div className="flex flex-col gap-4">
+      {shops.map((shop) => (
+        <div key={shop.name} className="flex items-center justify-between">
+          <span className="font-bold text-text-main leading-none">{shop.name}</span>
+          <div className="flex items-center gap-1 text-sm">
+            <span className="bg-slate-100 px-2 py-1 rounded-lg font-bold text-text-main min-w-[32px] text-center">
+              {timeLeft.days}天
+            </span>
+            <span className="bg-slate-100 px-2 py-1 rounded-lg font-bold text-text-main min-w-[32px] text-center">
+              {String(timeLeft.hours).padStart(2, '0')}
+            </span>
+            <span className="text-text-muted">:</span>
+            <span className="bg-slate-100 px-2 py-1 rounded-lg font-bold text-text-main min-w-[32px] text-center">
+              {String(timeLeft.minutes).padStart(2, '0')}
+            </span>
+            <span className="text-text-muted">:</span>
+            <span className="bg-primary/10 px-2 py-1 rounded-lg font-bold text-primary min-w-[32px] text-center">
+              {String(timeLeft.seconds).padStart(2, '0')}
+            </span>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function SkinRefresh() {
+  const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+
+  const skins = [
+    { name: '万华皮肤下架' },
+    { name: '版本皮肤折扣' },
+    { name: '下个万华皮肤', extra: '苏乙' },
+  ];
+
+  useEffect(() => {
+    const baseDate = new Date(2026, 1, 10, 16, 0, 0, 0);
+    const msPerCycle = 55 * 24 * 60 * 60 * 1000;
+
+    const updateCountdown = () => {
+      const now = new Date();
+      const diffMs = now.getTime() - baseDate.getTime();
+      const cycleCount = Math.floor(diffMs / msPerCycle);
+      
+      const nextRefresh = new Date(baseDate.getTime() + (cycleCount + 1) * msPerCycle);
+      const diff = nextRefresh.getTime() - now.getTime();
+
+      if (diff > 0) {
+        setTimeLeft({
+          days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+          hours: Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
+          minutes: Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)),
+          seconds: Math.floor((diff % (1000 * 60)) / 1000),
+        });
+      }
+    };
+
+    updateCountdown();
+    const timer = setInterval(updateCountdown, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  return (
+    <div className="flex flex-col gap-4">
+      {skins.map((skin) => (
+        <div key={skin.name} className="flex items-center justify-between">
+          <span className="font-bold text-text-main leading-none">{skin.name}</span>
+          {skin.extra ? (
+            <span className="bg-primary/10 px-3 py-1 rounded-lg font-bold text-primary text-sm">
+              {skin.extra}
+            </span>
+          ) : (
+            <div className="flex items-center gap-1 text-sm">
+              <span className="bg-slate-100 px-2 py-1 rounded-lg font-bold text-text-main min-w-[32px] text-center">
+                {timeLeft.days}天
+              </span>
+              <span className="bg-slate-100 px-2 py-1 rounded-lg font-bold text-text-main min-w-[32px] text-center">
+                {String(timeLeft.hours).padStart(2, '0')}
+              </span>
+              <span className="text-text-muted">:</span>
+              <span className="bg-slate-100 px-2 py-1 rounded-lg font-bold text-text-main min-w-[32px] text-center">
+                {String(timeLeft.minutes).padStart(2, '0')}
+              </span>
+              <span className="text-text-muted">:</span>
+              <span className="bg-primary/10 px-2 py-1 rounded-lg font-bold text-primary min-w-[32px] text-center">
+                {String(timeLeft.seconds).padStart(2, '0')}
+              </span>
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
   );
 }
 

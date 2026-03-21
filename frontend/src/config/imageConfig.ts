@@ -1,35 +1,38 @@
 /**
- * 鍥剧墖璧勬簮閰嶇疆鏂囦欢
+ * 图片资源配置文件
  *
- * 鐢ㄤ簬绠＄悊鏈湴鍥剧墖璧勬簮鐨勫熀纭€璺緞銆? * Electron 妗岄潰搴旂敤鍦烘櫙涓嬶紝鐢ㄦ埛鍙€氳繃璁剧疆鐣岄潰鑷畾涔夊浘鐗囩洰褰曘€? */
+ * 用于管理本地图片资源的基础路径。
+ * Electron 桌面应用场景下，用户可通过设置界面自定义图片目录。
+ */
 
-// 寮€鍙戞ā寮忎笅鐨勫熀纭€璺緞锛堢浉瀵逛簬 public 鐩綍锛?// 鎵撳寘鍚巔ublic闈欐€佽祫婧愬湪搴旂敤鏍圭洰褰曚笅
+// 开发模式下的基础路径（相对于 public 目录）
+// 打包后public静态资源在应用根目录下
 const DEV_IMAGE_BASE = '/images';
 
-// 褰撳墠閰嶇疆鐨勫浘鐗囧熀纭€璺緞
+// 当前配置的图片基础路径
 let imageBasePath: string = DEV_IMAGE_BASE;
 
 /**
- * 鑾峰彇褰撳墠閰嶇疆鐨勫浘鐗囧熀纭€璺緞
+ * 获取当前配置的图片基础路径
  */
 export function getImageBasePath(): string {
   return imageBasePath;
 }
 
 /**
- * 璁剧疆鍥剧墖鍩虹璺緞锛堢敤浜?Electron 绛夋闈㈠簲鐢級
- * @param basePath 鍥剧墖璧勬簮鐨勫熀纭€鐩綍
+ * 设置图片基础路径（用于 Electron 等桌面应用）
+ * @param basePath 图片资源的基础目录
  */
 export function setImageBasePath(basePath: string): void {
   imageBasePath = basePath;
 }
 
 /**
- * 鎷兼帴瀹屾暣鍥剧墖璺緞
- * @param relativePath 鐩稿浜庡熀纭€鐩綍鐨勮矾寰勶紝濡?'card/fushu.png'
+ * 拼接完整图片路径
+ * @param relativePath 相对于基础目录的路径，如 'card/fushu.png'
  */
 export function getImageUrl(relativePath: string): string {
-  // 濡傛灉宸茬粡鏄畬鏁?URL锛堝寘鍚?http 鎴?data:锛夛紝鐩存帴杩斿洖
+  // 如果已经是完整 URL（包含 http 或 data:），直接返回
   if (relativePath.startsWith('http') || relativePath.startsWith('data:')) {
     return relativePath;
   }
@@ -37,27 +40,30 @@ export function getImageUrl(relativePath: string): string {
 }
 
 /**
- * 鑾峰彇瑙掕壊鍗￠潰鍥剧墖璺緞
- * @param filename 鍗￠潰鏂囦欢鍚? */
+ * 获取角色卡面图片路径
+ * @param filename 卡面文件名
+ */
 export function getCardImageUrl(filename: string): string {
   return getImageUrl(`card/${filename}`);
 }
 
 /**
- * 鑾峰彇瑙掕壊绔嬬粯鍥剧墖璺緞
- * @param filename 绔嬬粯鏂囦欢鍚? */
+ * 获取角色立绘图片路径
+ * @param filename 立绘文件名
+ */
 export function getPortraitImageUrl(filename: string): string {
   return getImageUrl(`portrait/${filename}`);
 }
 
 /**
- * 鑾峰彇鐨偆绔嬬粯鍥剧墖璺緞
- * @param filename 鐨偆鏂囦欢鍚? */
+ * 获取皮肤立绘图片路径
+ * @param filename 皮肤文件名
+ */
 export function getSkinImageUrl(filename: string): string {
   return getImageUrl(`skin/${filename}`);
 }
 
-// 瀵煎嚭榛樿閰嶇疆
+// 导出默认配置
 export const imageConfig = {
   basePath: imageBasePath,
 };

@@ -43,7 +43,7 @@ export function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModalProps) {
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-start justify-center pt-[10vh] sm:pt-[15vh]">
+    <div className="fixed inset-0 z-100 flex items-start justify-center pt-[10vh] sm:pt-[15vh]">
       {/* Backdrop */}
       <div 
         className="absolute inset-0 bg-slate-900/20 backdrop-blur-sm transition-opacity"

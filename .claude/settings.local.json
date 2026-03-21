@@ -26,7 +26,8 @@
       "Bash(for f:*)",
       "Bash(do echo:*)",
       "Read(//e/project/lisir_toolbox/**)",
-      "Bash(done)"
+      "Bash(done)",
+      "WebSearch"
     ]
   }
 }

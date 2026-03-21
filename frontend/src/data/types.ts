@@ -1,4 +1,4 @@
-// 瀹屾暣鐨勮鑹叉暟鎹被鍨嬪畾涔?
+// 完整的角色数据类型定义
 export interface Intron {
   name: string;
   description: string;

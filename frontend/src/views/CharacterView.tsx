@@ -103,7 +103,7 @@ export function CharacterView() {
                     onClick={(e) => toggleObtained(e, char.id)}
                     className={`shrink-0 w-8 h-8 rounded-full flex items-center justify-center shadow-lg transition-all active:scale-90 ${
                       char.collected 
-                        ? 'bg-emerald-500 text-white' 
+                        ? 'bg-primary text-white' 
                         : 'bg-black/40 backdrop-blur-md text-white/50 border border-white/20 hover:bg-black/60 hover:text-white'
                     }`}
                   >

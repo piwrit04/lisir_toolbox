@@ -1,6 +1,6 @@
 /// <reference types="vite/client" />
 
-// 鍥剧墖妯″潡绫诲瀷澹版槑
+// 图片模块类型声明
 declare module '*.png' {
   const content: string;
   export default content;
