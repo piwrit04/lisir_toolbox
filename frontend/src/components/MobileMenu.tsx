@@ -19,7 +19,7 @@ export function MobileMenu({ isMobileMenuOpen, setIsMobileMenuOpen, activeNav }:
           {navGroups.map((group, idx) => (
             <div key={idx} className="space-y-2">
               {group.title && (
-                <div className="px-4 text-xs font-bold text-text-light uppercase tracking-wider mb-2">
+                <div className="px-4 text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2 mt-4 first:mt-0">
                   {group.title}
                 </div>
               )}
@@ -31,13 +31,13 @@ export function MobileMenu({ isMobileMenuOpen, setIsMobileMenuOpen, activeNav }:
                     key={item.id}
                     to={`/${item.id}`}
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className={`flex items-center gap-4 px-4 py-4 rounded-xl font-medium text-lg transition-all ${
+                    className={`group flex items-center gap-4 px-4 py-4 rounded-2xl transition-all duration-300 ${
                       isActive 
-                        ? 'bg-primary-bg text-primary' 
-                        : 'text-text-muted'
+                        ? 'bg-primary text-white shadow-md shadow-primary/20 font-bold' 
+                        : 'text-slate-500 hover:bg-slate-50 hover:text-slate-800 font-medium'
                     }`}
                   >
-                    <Icon className={`w-6 h-6 ${isActive ? 'text-primary' : 'text-text-light'}`} />
+                    <Icon className={`w-6 h-6 ${isActive ? 'text-white' : 'text-slate-400 group-hover:text-slate-600'}`} />
                     <span className="leading-none -mt-px">{item.label}</span>
                   </Link>
                 );

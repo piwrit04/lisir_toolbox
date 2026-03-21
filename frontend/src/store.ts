@@ -10,13 +10,17 @@ interface Character {
   rarity: number;
   region: string;
   image: string;
+  cardImage: string;
   collected: boolean;
+  resonance: number;
+  aliases?: string[];
 }
 
 interface AppState {
   characters: Character[];
   setCharacterList: (characters: Character[]) => void;
   toggleCharacterCollected: (id: string) => void;
+  setCharacterResonance: (id: string, resonance: number) => void;
   updateCharacter: (id: string, updates: Partial<Character>) => void;
   resetCharacters: () => void;
 }
@@ -30,7 +34,13 @@ const useAppStore = create<AppState>()(
       
       toggleCharacterCollected: (id) => set((state) => ({
         characters: state.characters.map((char) =>
-          char.id === id ? { ...char, collected: !char.collected } : char
+          char.id === id ? { ...char, collected: !char.collected, resonance: 0 } : char
+        ),
+      })),
+      
+      setCharacterResonance: (id, resonance) => set((state) => ({
+        characters: state.characters.map((char) =>
+          char.id === id ? { ...char, resonance } : char
         ),
       })),
       

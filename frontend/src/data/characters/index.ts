@@ -1,4 +1,4 @@
-﻿// 导入所有角色数据
+// 导入所有角色数据
 import { berenica } from './berenica';
 import { daphne } from './daphne';
 import { fina } from './fina';

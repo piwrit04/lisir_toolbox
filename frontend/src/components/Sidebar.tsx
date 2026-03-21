@@ -11,7 +11,7 @@ interface SidebarProps {
 
 export function Sidebar({ activeNav, isSidebarCollapsed, setIsSidebarCollapsed }: SidebarProps) {
   return (
-    <aside className={`hidden md:flex flex-col h-full bg-white border-r border-slate-200/50 shadow-sm z-40 transition-all duration-300 ${isSidebarCollapsed ? 'w-[72px]' : 'w-64'} shrink-0`}>
+    <aside className={`hidden md:flex flex-col h-full bg-white border-r border-slate-100 shadow-[4px_0_24px_rgba(0,0,0,0.02)] z-40 transition-all duration-300 ${isSidebarCollapsed ? 'w-[72px]' : 'w-64'} shrink-0`}>
       <div className={`py-6 flex items-center ${isSidebarCollapsed ? 'justify-center px-0' : 'pl-6 pr-4 justify-between'}`}>
         {!isSidebarCollapsed && (
           <div className="flex items-center gap-3 overflow-hidden">
@@ -30,11 +30,14 @@ export function Sidebar({ activeNav, isSidebarCollapsed, setIsSidebarCollapsed }
         </button>
       </div>
 
-      <nav className="flex-1 px-4 mt-2 space-y-6 overflow-y-auto hide-scrollbar">
+      <nav className={`flex-1 px-4 mt-2 overflow-y-auto hide-scrollbar ${isSidebarCollapsed ? 'space-y-2' : 'space-y-6'}`}>
         {navGroups.map((group, idx) => (
           <div key={idx} className="space-y-1">
+            {isSidebarCollapsed && idx > 0 && (
+              <div className="h-px bg-slate-200/60 mx-2 mb-3 mt-2" />
+            )}
             {group.title && !isSidebarCollapsed && (
-              <div className="px-4 text-xs font-bold text-text-light uppercase tracking-wider mb-2">
+              <div className="px-4 text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2 mt-4 first:mt-0">
                 {group.title}
               </div>
             )}
@@ -45,14 +48,14 @@ export function Sidebar({ activeNav, isSidebarCollapsed, setIsSidebarCollapsed }
                 <Link
                   key={item.id}
                   to={`/${item.id}`}
-                  className={`flex items-center ${isSidebarCollapsed ? 'justify-center w-10 h-10 p-0 mx-auto' : 'gap-3 px-4 py-3'} rounded-xl font-medium transition-all duration-200 ${
+                  className={`group flex items-center ${isSidebarCollapsed ? 'justify-center w-10 h-10 p-0 mx-auto' : 'gap-3 px-4 py-3'} rounded-2xl transition-all duration-300 ${
                     isActive 
-                      ? 'bg-primary-bg text-primary' 
-                      : 'text-text-muted hover:bg-surface-alt hover:text-text-main'
+                      ? 'bg-primary text-white shadow-md shadow-primary/20 font-bold' 
+                      : 'text-slate-500 hover:bg-slate-50 hover:text-slate-800 font-medium'
                   }`}
                   title={isSidebarCollapsed ? item.label : undefined}
                 >
-                  <Icon className={`w-5 h-5 shrink-0 ${isActive ? 'text-primary' : 'text-text-light'}`} />
+                  <Icon className={`w-5 h-5 shrink-0 ${isActive ? 'text-white' : 'text-slate-400 group-hover:text-slate-600'}`} />
                   {!isSidebarCollapsed && <span className="whitespace-nowrap leading-none -mt-[1px]">{item.label}</span>}
                 </Link>
               );

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Home, Users, Sword, Map, ArrowRight, Sparkles, Activity, Package, Ghost, Clock, ChevronRight, Zap } from 'lucide-react';
+import { Home, Users, Sword, Map, ArrowRight, Sparkles, Activity, Package, Ghost, Clock, ChevronRight, Zap, Rocket } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { PageHeader } from '../components/PageHeader';
 import { Carousel, CarouselNarrow } from '../components/Carousel';
@@ -65,7 +65,13 @@ export function HomeView() {
     <div className="flex-1 overflow-y-auto hide-scrollbar w-full max-w-[1600px] mx-auto flex flex-col animate-in fade-in duration-500">
       {/* PageHeader 区域 */}
       <div className="shrink-0 px-4 sm:px-6 lg:px-8 pt-8">
-        <PageHeader title="首页" icon={Home} variant="version" version="v1.0.0 Beta" />
+        <PageHeader 
+          title="首页" 
+          subtitle="欢迎回来，狩月人"
+          icon={Home} 
+          variant="version" 
+          version="v1.0.0 Beta" 
+        />
       </div>
 
       {/* 页面主体内容 */}
@@ -78,20 +84,27 @@ export function HomeView() {
           <div className="h-full">
             <CarouselNarrow slides={characterSlides} className="h-full" />
           </div>
-          <div className="flex flex-col gap-2 h-full pt-4">
-            {/* 标题在外面 */}
+          <div className="flex flex-col gap-2 h-full">
+            {/* 版本信息卡片 */}
             <div className="flex items-center gap-2 pl-1">
               <Sparkles className="w-5 h-5 text-primary" />
-              <h3 className="text-lg font-bold text-text-main">今日推荐</h3>
+              <h3 className="text-lg font-bold text-text-main">版本信息</h3>
             </div>
-            {/* 信息卡片 */}
-            <div className="flex-1 bg-white rounded-2xl p-5 border border-slate-200/60 shadow-sm hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 cursor-pointer">
-              <p className="text-sm text-text-muted leading-relaxed">
-                查看全新角色图鉴，了解每个角色的背景故事和技能详情。
-              </p>
-              <button className="mt-4 w-full py-2 text-sm font-bold text-primary bg-primary/5 hover:bg-primary/10 rounded-xl transition-colors">
-                立即查看
-              </button>
+            <div className="bg-white rounded-2xl p-5 border border-slate-200/60 shadow-sm hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 cursor-pointer flex flex-col justify-center">
+              <p className="text-xs text-text-muted mb-1">当前版本</p>
+              <p className="text-xl font-bold text-primary">v1.2 下半</p>
+              <div className="my-3 border-t border-slate-100" />
+              <p className="text-xs text-text-muted mb-1">版本更新时间</p>
+              <p className="text-xl font-bold text-primary">倒计时 15 天 <span className="text-sm text-text-muted font-normal">(2026-04-05)</span></p>
+            </div>
+            {/* 新版本预告卡片 */}
+            <div className="flex items-center gap-2 pl-1 mt-2">
+              <Rocket className="w-5 h-5 text-primary" />
+              <h3 className="text-lg font-bold text-text-main">新版本预告</h3>
+            </div>
+            <div className="bg-linear-to-br from-primary/5 to-rose-50 rounded-2xl p-5 border border-primary/20 shadow-sm hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 cursor-pointer flex flex-col justify-center">
+              <p className="text-base font-bold text-text-main mb-1">v1.3「星海奇航」</p>
+              <p className="text-sm text-text-muted leading-relaxed">全新海域地图开放，新角色「星萤」即将登场</p>
             </div>
           </div>
         </div>

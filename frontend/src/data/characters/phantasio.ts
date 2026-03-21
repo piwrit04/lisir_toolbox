@@ -1,4 +1,4 @@
-﻿import { Character } from '../types';
+import { Character } from '../types';
 
 export const phantasio: Character = {
   id: 'phantasio',

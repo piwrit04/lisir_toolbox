@@ -66,6 +66,7 @@ export const legacyCharacters = allCharacters.map(char => {
     cv: char.voiceActor,
     gender: char.gender,
     image: char.image,
+    cardImage: `/images/card/${char.id}.png`,
     collected: true,
     story: char.description,
   };

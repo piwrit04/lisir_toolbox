@@ -15,13 +15,13 @@ export const characters = [
 export const allCharacters = characters;
 
 export const filters = [
-  { id: 'all', label: '全部属性', icon: Check, color: '' },
-  { id: 'hydro', label: '水', icon: Droplet, color: 'text-element-hydro' },
-  { id: 'anemo', label: '风', icon: Wind, color: 'text-element-anemo' },
-  { id: 'pyro', label: '火', icon: Flame, color: 'text-element-pyro' },
-  { id: 'lumino', label: '光', icon: Sun, color: 'text-element-lumino' },
-  { id: 'electro', label: '雷', icon: Zap, color: 'text-element-electro' },
-  { id: 'umbro', label: '暗', icon: Moon, color: 'text-element-umbro' },
+  { id: 'all', label: '全部', icon: Check, color: '', bgClass: '' },
+  { id: 'anemo', label: '风', icon: Wind, color: 'text-element-anemo', bgClass: 'bg-emerald-400', image: '/images/element/anemo.png' },
+  { id: 'electro', label: '雷', icon: Zap, color: 'text-element-electro', bgClass: 'bg-purple-500', image: '/images/element/electro.png' },
+  { id: 'hydro', label: '水', icon: Droplet, color: 'text-element-hydro', bgClass: 'bg-blue-400', image: '/images/element/hydro.png' },
+  { id: 'pyro', label: '火', icon: Flame, color: 'text-element-pyro', bgClass: 'bg-red-500', image: '/images/element/pyro.png' },
+  { id: 'lumino', label: '光', icon: Sun, color: 'text-element-lumino', bgClass: 'bg-yellow-400', image: '/images/element/lumino.png' },
+  { id: 'umbro', label: '暗', icon: Moon, color: 'text-element-umbro', bgClass: 'bg-fuchsia-600', image: '/images/element/umbro.png' },
 ];
 
 export const navGroups = [

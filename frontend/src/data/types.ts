@@ -1,4 +1,4 @@
-﻿// 瀹屾暣鐨勮鑹叉暟鎹被鍨嬪畾涔?
+// 瀹屾暣鐨勮鑹叉暟鎹被鍨嬪畾涔?
 export interface Intron {
   name: string;
   description: string;

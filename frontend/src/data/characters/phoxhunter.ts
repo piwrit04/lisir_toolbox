@@ -1,4 +1,4 @@
-﻿import { Character } from '../types';
+import { Character } from '../types';
 
 export const phoxhunter: Character = {
   id: 'phoxhunter',
@@ -18,7 +18,7 @@ export const phoxhunter: Character = {
   birthplaceIcon: '/images/birthplace/none.png',
   birthday: '未知',
   faction: '未知',
-  voiceActor: '巩大方（女）/邓宥希（男）',
+  voiceActor: '巩大方 / 邓宥希',
   health: '120',
   defense: '300',
   elementAttack: '22',
